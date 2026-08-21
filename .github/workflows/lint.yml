@@ -1,0 +1,43 @@
+# Minimal lint for a personal binary-only tap.
+#
+# The scaffolding that `brew tap-new` generates (test-bot, pr-pull, autobump,
+# dependabot) targets taps that build and publish bottles from source. This tap
+# ships prebuilt release assets and deliberately covers only macOS arm64 and
+# Linux x86_64/arm64, so `brew readall --os=all --arch=all` fails on the
+# uncovered Intel macOS combination. Autobump would also try to rewrite the
+# formula to upstream herdr versions, which is wrong for a fork build.
+#
+# What is worth checking is the formula itself: it is hand-edited every release
+# to bump `version` and three url/sha256 pairs.
+name: lint
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@fd832223f9f99ebf0244dd20658680e5d4aca049 # 2026.08.03.2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tap this repository
+        run: brew tap "$GITHUB_REPOSITORY_OWNER/local" "https://github.com/$GITHUB_REPOSITORY"
+
+      # brew readall is deliberately not run: it evaluates the formula for every
+      # macOS version and fails on the uncovered Intel combination with
+      # "formula requires at least a URL". A wrong sha256 is caught by brew at
+      # install time anyway, with a clear checksum mismatch.
+      - name: Check formula style
+        run: brew style "$GITHUB_REPOSITORY_OWNER/local"
