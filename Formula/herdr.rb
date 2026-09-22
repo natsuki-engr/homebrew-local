@@ -1,24 +1,24 @@
 class Herdr < Formula
   desc "Agent multiplexer that lives in your terminal (fork build)"
   homepage "https://herdr.dev"
-  version "0.8.2-local.3"
+  version "0.9.1-local.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/natsuki-engr/herdr/releases/download/v0.8.2-local.3/herdr-macos-aarch64"
-      sha256 "2f68eeb6e89eaa695d101274c12013fb38416d96a381cdde2cd34f67b20560d0"
+      url "https://github.com/natsuki-engr/herdr/releases/download/v0.9.1-local.1/herdr-macos-aarch64"
+      sha256 "f121b3cb6ad7f91642f611aac68e82dcfc0d8c0895b94cd739411ea5a6c800de"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/natsuki-engr/herdr/releases/download/v0.8.2-local.3/herdr-linux-x86_64"
-      sha256 "be667b38c533359cb10368d8f39783abb50f472d4d02681ef2e1006e51831ebe"
+      url "https://github.com/natsuki-engr/herdr/releases/download/v0.9.1-local.1/herdr-linux-x86_64"
+      sha256 "bd8fc9664617f7850634d3a2ab72ba2682ab82343e42dc28ee9cf89cd05f59b6"
     end
     on_arm do
-      url "https://github.com/natsuki-engr/herdr/releases/download/v0.8.2-local.3/herdr-linux-aarch64"
-      sha256 "051a6ef752f62b987b79a0d3a769c1caed7a73d8995c032a91806d4d6e196fbd"
+      url "https://github.com/natsuki-engr/herdr/releases/download/v0.9.1-local.1/herdr-linux-aarch64"
+      sha256 "f4522d714b8fe2c9024f63df9dd9ec1f3d08f06387c7653017a6d5d3246a0a65"
     end
   end
 
